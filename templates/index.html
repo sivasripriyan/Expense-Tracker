@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Expense Tracker</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2f4f8;
+            margin: 40px;
+        }
+
+        .container {
+            background: white;
+            padding: 25px;
+            max-width: 600px;
+            margin: auto;
+            border-radius: 12px;
+        }
+
+        input, button {
+            padding: 10px;
+            margin: 5px;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        li {
+            padding: 10px;
+        }
+
+        .total {
+            color: green;
+            font-size: 22px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>My Expense Tracker</h1>
+
+    <h2>Add New Expense</h2>
+
+    <form method="POST">
+
+        <input
+            type="text"
+            name="description"
+            placeholder="Expense Name"
+            required
+        >
+
+        <input
+            type="number"
+            name="amount"
+            placeholder="Amount"
+            min="0.01"
+            step="0.01"
+            required
+        >
+
+        <button type="submit">Add Expense</button>
+
+    </form>
+
+    {% if error %}
+        <p style="color:red">{{ error }}</p>
+    {% endif %}
+
+    <h2>Expense List</h2>
+
+    <ul>
+        {% for expense in expenses %}
+            <li>
+                {{ expense.description }}
+                - ₹{{ "%.2f"|format(expense.amount) }}
+            </li>
+        {% else %}
+            <li>No expenses added yet.</li>
+        {% endfor %}
+    </ul>
+
+    <h2 class="total">
+        Total Expenses: ₹{{ "%.2f"|format(total) }}
+    </h2>
+
+</div>
+
+</body>
+</html>
