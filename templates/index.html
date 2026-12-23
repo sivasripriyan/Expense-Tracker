@@ -83,6 +83,7 @@
             <li>
                 {{ expense.description }}
                 - ₹{{ "%.2f"|format(expense.amount) }}
+                - {{ expense.date }}
             </li>
         {% else %}
             <li>No expenses added yet.</li>

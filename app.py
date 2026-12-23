@@ -1,4 +1,4 @@
-
+from datetime import date
 from flask import Flask, render_template, request
 
 app = Flask(__name__)
@@ -24,7 +24,8 @@ def home():
             else:
                 expenses.append({
                     "description": description,
-                    "amount": amount
+                    "amount": amount,
+                    "date": date.today().strftime("%d-%m-%Y")
                 })
 
         except ValueError:
